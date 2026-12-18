@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-backend-demo",
+  "version": "1.0.0",
+  "description": "Express + SQLite notes API used by the Full Stack page of the ePortfolio",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
