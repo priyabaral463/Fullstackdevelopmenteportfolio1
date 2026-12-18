@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- Author: Priya Baral | Full Stack Development ePortfolio -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Priya Baral">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Full Stack Development | Priya Baral ePortfolio</title>
+  <meta name="description" content="Full Stack Development ePortfolio by Priya Baral: Full stack development">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%235c438f%27/%3E%3Ctext%20x=%2716%27%20y=%2722%27%20font-size=%2716%27%20font-family=%27Arial%27%20font-weight=%27700%27%20text-anchor=%27middle%27%20fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-fullstack">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-md container" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<section class="page-head" aria-label="Page introduction"><div class="container head-split head-fullstack"><div class="head-text"><h1>Full stack development</h1><p class="lead">How the three layers of a web application work together, from a click in the browser to a row in the database.</p></div><img src="img-fullstack.webp" alt="Laptop screen showing code in an editor" width="900" height="598"></div></section>
+<main id="main" class="container page-body">
+
+<section class="block">
+  <h2>Definition</h2>
+  <div class="topic-intro topic-intro-fullstack">
+    <p>Full stack development is building both the front end (what users see) and the back end (the server and database) of a web application.</p>
+    <p>A "stack" is the set of layers that work together to deliver a web application. The <strong>front end</strong> runs in the user's browser and is built with HTML, CSS and JavaScript. The <strong>back end</strong> runs on a server, receives requests, applies the application's rules and sends back a response. The <strong>database</strong> stores the data so it is still there the next time someone visits.</p>
+    <p>A full stack developer understands how all of these layers connect, from a button click in the browser, through an API request to the server, to a row saved in the database and the result shown back on screen. They do not have to be an expert in every layer, but they can follow a problem through the whole application.</p>
+    <ul class="def-points"><li><strong>Front end:</strong> the interface and interaction.</li><li><strong>Back end:</strong> the logic, security and API.</li><li><strong>Database:</strong> long-term storage of data.</li></ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>What it means</h2>
+  <p>A <strong>full stack developer</strong> can work on every layer of a web application. The word "stack" means the layers sit on top of each other, and each layer only talks to the one next to it.</p>
+  <div class="tiers">
+    <div class="tier"><h3>Front end</h3><p>What the user sees and touches. It runs in the browser on the user's own device. HTML gives the page its structure, CSS controls how it looks, and JavaScript makes it react to clicks and typing. The front end also checks input quickly and shows results, but it never holds secrets.</p></div>
+    <div class="tier-arrow" aria-hidden="true">&harr;</div>
+    <div class="tier"><h3>Back end</h3><p>Runs on a server, away from the user. It receives requests from the browser, applies the rules of the application, checks that the user is allowed to do the action, validates the data again and then talks to the database. It sends back a reply, usually as HTML or JSON, with a status code.</p></div>
+    <div class="tier-arrow" aria-hidden="true">&harr;</div>
+    <div class="tier"><h3>Database</h3><p>Stores data in organised tables, so it is still there when the page is closed or the server restarts. The back end asks it for data using a language such as SQL. A database keeps data consistent, can be searched quickly and can be backed up. Only the back end should ever talk to it directly.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>The journey of one request</h2>
+  <p>Imagine a user adds a note to a to-do app. This is what happens.</p>
+  <ol class="steps">
+    <li>The user types a note and presses <em>Save</em>. JavaScript in the browser checks the box is not empty.</li>
+    <li>The browser sends an HTTP <code>POST</code> request to the server with the note as JSON.</li>
+    <li>The server finds the matching route and <strong>validates the data again</strong>.</li>
+    <li>The server runs a SQL command to store the note in the database.</li>
+    <li>The database confirms, and the server replies with a status code such as <code>201 Created</code>.</li>
+    <li>The browser reads the reply and updates the list on screen.</li>
+  </ol>
+  <h3>What the request and reply look like</h3>
+  <div class="row g-3">
+    <div class="col-md-6"><p class="mini">Request from the browser</p><pre class="code " tabindex="0"><code>POST /notes HTTP/1.1
+Content-Type: application/json
+
+{ "text": "Buy milk" }</code></pre></div>
+    <div class="col-md-6"><p class="mini">Reply from the server</p><pre class="code " tabindex="0"><code>HTTP/1.1 201 Created
+Content-Type: application/json
+
+{ "id": 7, "text": "Buy milk" }</code></pre></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Why check input twice?</h2>
+  <p>Front-end checks give instant feedback. Back-end checks protect the system. Anyone can skip the browser and send a request directly, so the server can never trust what it receives.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col"><span class="visually-hidden">Aspect</span></th><th scope="col">Front-end check</th><th scope="col">Back-end check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Purpose</th><td>Help the user fix mistakes quickly</td><td>Keep the data and system safe</td></tr>
+      <tr><th scope="row">Can be bypassed?</th><td>Yes</td><td>No</td></tr>
+      <tr><th scope="row">Example</th><td>"Please enter an email address"</td><td>Reject a note that is 10,000 characters long</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>Common tools at each layer</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Layer</th><th scope="col">Examples</th></tr></thead>
+    <tbody>
+      <tr><td>Front end</td><td>HTML, CSS, JavaScript, Bootstrap, React</td></tr>
+      <tr><td>Back end</td><td>Node.js with Express, PHP, Python with Flask or Django</td></tr>
+      <tr><td>Database</td><td>MySQL, PostgreSQL, SQLite, MongoDB</td></tr>
+      <tr><td>Tools</td><td>Git, a code editor, browser developer tools, Postman</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="block"><h2>Demo</h2><div class="demo"><h3>Try it: follow a request through the stack</h3><p class="demo-note">This activity automatically uses the real Express + SQLite API when you open the portfolio through the Node.js server. If you open the HTML file directly, it switches to a clearly labelled local simulation so the activity remains usable.</p><p id="apiMode" class="api-mode" role="status" aria-live="polite">Checking connection to the API…</p>
+<form id="noteForm" class="row g-2" novalidate>
+  <div class="col-sm-9">
+    <label for="noteText" class="visually-hidden">Note text</label>
+    <input type="text" id="noteText" class="form-control" maxlength="500" placeholder="Type a note (up to 500 characters), e.g. Buy milk">
+    <div class="invalid-feedback">Enter a note containing 1–500 characters.</div>
+  </div>
+  <div class="col-sm-3 d-grid"><button type="submit" class="btn btn-accent">Send (POST)</button></div>
+</form>
+<div class="row g-3 mt-1">
+  <div class="col-lg-6"><h4 class="mini">Request log</h4><ol id="flowLog" class="flowlog" aria-live="polite"><li class="muted">Nothing yet. Send a note.</li></ol></div>
+  <div class="col-lg-6"><h4 class="mini">Saved database records (Edit sends PUT; Delete sends DELETE)</h4><ul id="noteList" class="notelist"></ul><button id="clearNotes" class="btn btn-sm btn-outline-secondary mt-2" type="button">Clear local demo data</button></div>
+</div></div>
+<details class="how" open><summary>How this demo works</summary>
+<p>When the portfolio is running with <code>npm start</code> in <code>backend-demo</code>, the browser uses <code>fetch()</code> to call the Express API. Express validates the request, executes a parameterised SQL statement and returns JSON with an HTTP status code. The browser then redraws the list from the API response. When the page is opened directly as a file, a clearly labelled localStorage simulation is used instead.</p>
+<p>The request log records the browser request, server validation, database action and response. Try an empty note or a note longer than 500 characters to see server-side validation. In real API mode, use Edit to send <code>PUT</code> and Delete to send <code>DELETE</code>. Reload the page: SQLite records remain saved because they are stored in a database file, not just in browser memory.</p></details></section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Trusting the browser's validation and skipping it on the server.</li>
+    <li>Putting secrets such as passwords or API keys in front-end code, which anyone can read.</li>
+    <li>Mixing database code into the code that draws the page, which makes both hard to change.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>A to-do app at each layer</h2>
+  <p>The same feature, "show my notes", written once for each layer.</p>
+  <h3>Front end (HTML and JavaScript)</h3><pre class="code" tabindex="0"><code>&lt;ul id="notes"&gt;&lt;/ul&gt;
+&lt;script&gt;
+  fetch("/notes")
+    .then(res =&gt; res.json())
+    .then(rows =&gt; {
+      for (const row of rows) {
+        const li = document.createElement("li");
+        li.textContent = row.text;
+        document.getElementById("notes").appendChild(li);
+      }
+    });
+&lt;/script&gt;</code></pre>
+  <h3>Back end (Node.js with Express)</h3><pre class="code" tabindex="0"><code>app.get("/notes", (req, res) =&gt; {
+  db.all("SELECT id, text FROM notes", (err, rows) =&gt; {
+    if (err) return res.status(500).json({ error: "Database error" });
+    res.json(rows);          // sends JSON back to the browser
+  });
+});</code></pre>
+  <h3>Database (SQL)</h3><pre class="code" tabindex="0"><code>CREATE TABLE notes (
+  id   INTEGER PRIMARY KEY,
+  text VARCHAR(500) NOT NULL
+);
+
+INSERT INTO notes (text) VALUES ('Buy milk');
+SELECT id, text FROM notes;</code></pre>
+</section>
+
+<section class="block">
+  <h2>Languages used across the stack</h2>
+  <p>No single language does everything. Each one has a job.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Language</th><th scope="col">Job</th><th scope="col">Example line</th></tr></thead>
+    <tbody>
+      <tr><td>HTML</td><td>Page structure</td><td><code>&lt;h1&gt;Hello&lt;/h1&gt;</code></td></tr>
+      <tr><td>CSS</td><td>Appearance and layout</td><td><code>h1 { color: teal; }</code></td></tr>
+      <tr><td>JavaScript</td><td>Behaviour in the browser, and on the server with Node.js</td><td><code>alert("Hi");</code></td></tr>
+      <tr><td>SQL</td><td>Asking a database for data</td><td><code>SELECT * FROM notes;</code></td></tr>
+      <tr><td>PHP</td><td>Server-side pages and logic</td><td><code>echo "Hello";</code></td></tr>
+      <tr><td>Python</td><td>Server-side logic (Flask, Django), scripts, data work</td><td><code>print("Hello")</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>HTTP methods and status codes</h2>
+  <p>The <strong>method</strong> says what the browser wants to do. The <strong>status code</strong> says how it went.</p>
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th scope="col">Method</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td><code>GET</code></td><td>Read data</td><td><code>GET /notes</code></td></tr>
+        <tr><td><code>POST</code></td><td>Create data</td><td><code>POST /notes</code></td></tr>
+        <tr><td><code>PUT</code></td><td>Replace or update data</td><td><code>PUT /notes/7</code></td></tr>
+        <tr><td><code>DELETE</code></td><td>Remove data</td><td><code>DELETE /notes/7</code></td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="col-lg-6"><div class="table-responsive"><table class="table">
+      <thead><tr><th scope="col">Code</th><th scope="col">Meaning</th><th scope="col">When you see it</th></tr></thead>
+      <tbody>
+        <tr><td><code>200</code></td><td>OK</td><td>A normal successful reply</td></tr>
+        <tr><td><code>201</code></td><td>Created</td><td>A new item was saved</td></tr>
+        <tr><td><code>400</code></td><td>Bad Request</td><td>The data sent was invalid</td></tr>
+        <tr><td><code>404</code></td><td>Not Found</td><td>The URL does not exist</td></tr>
+        <tr><td><code>500</code></td><td>Server Error</td><td>The server code crashed</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Client and server</h3><p>The <strong>client</strong> asks for things (usually a browser). The <strong>server</strong> answers. Example: your browser (client) asks a school server for the timetable page.</p></div></div><div class="col-md-6"><div class="note"><h3>API</h3><p>A set of URLs a program can call to get or change data. Example: <code>GET /notes</code> returns all notes as JSON.</p></div></div><div class="col-md-6"><div class="note"><h3>Route</h3><p>A URL pattern the server recognises and the code that handles it. Example: <code>/notes/7</code> is handled by the code that finds note 7.</p></div></div><div class="col-md-6"><div class="note"><h3>Persistence</h3><p>Data that is still there after the page closes or the server restarts. Example: rows in a database are persistent; a JavaScript variable is not.</p></div></div></div></section>
+<section class="block" id="real-api">
+  <h2>Extension: a real back-end API</h2>
+  <p>The interactive notes activity above has two modes. When the page is opened directly as a file, it runs a front-end simulation that uses <code>localStorage</code> as its data store. When it is opened through the optional Express server in the <code>backend-demo</code> folder, it uses the real API and saves notes in an SQLite database.</p>
+  <div class="note">
+    <h3>How to run the real version</h3>
+    <ol>
+      <li>Install Node.js (LTS) on your computer.</li>
+      <li>Open a terminal in the <code>backend-demo</code> folder.</li>
+      <li>Run <code>npm install</code>, then <code>npm start</code>.</li>
+      <li>Open <code>http://localhost:3000/fullstack.html</code>.</li>
+      <li>Test the API at <code>http://localhost:3000/api/notes</code>, or use the sample requests in <code>backend-demo/README.md</code>.</li>
+    </ol>
+    <p class="demo-note">The API stores notes in a local SQLite file. The original browser-only simulation remains available so the portfolio can still be explored without installing a server.</p>
+  </div>
+  <h3>API design</h3>
+  <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Method</th><th scope="col">Endpoint</th><th scope="col">Purpose</th><th scope="col">Expected response</th></tr></thead><tbody>
+    <tr><td><code>GET</code></td><td><code>/api/notes</code></td><td>Read all saved notes</td><td><code>200 OK</code></td></tr>
+    <tr><td><code>POST</code></td><td><code>/api/notes</code></td><td>Validate and create a note</td><td><code>201 Created</code></td></tr>
+    <tr><td><code>PUT</code></td><td><code>/api/notes/:id</code></td><td>Update an existing note</td><td><code>200 OK</code> or <code>404</code></td></tr>
+    <tr><td><code>DELETE</code></td><td><code>/api/notes/:id</code></td><td>Delete one note by ID</td><td><code>200 OK</code> or <code>404</code></td></tr>
+  </tbody></table></div>
+  <p>This extension demonstrates actual HTTP requests, server-side validation, parameterised SQL queries, persistent storage and meaningful status codes. It is a local learning example, not a production service.</p>
+</section>
+<section class="block" id="evaluation">
+  <h2>Testing and evaluation</h2>
+  <p>I tested the API against normal, invalid and boundary-case inputs. The table records the expected behaviour; when running the server, repeat these tests and capture your own screenshots or terminal output as evidence.</p>
+  <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Test</th><th scope="col">Action</th><th scope="col">Expected result</th><th scope="col">Why it matters</th></tr></thead><tbody>
+    <tr><td>GET-01</td><td>Load <code>/api/notes</code></td><td><code>200 OK</code> and JSON list</td><td>Confirms records can be read.</td></tr>
+    <tr><td>POST-01</td><td>Create a valid note</td><td><code>201 Created</code> and new ID</td><td>Confirms the write path works.</td></tr>
+    <tr><td>POST-02</td><td>Send blank text</td><td><code>400 Bad Request</code></td><td>Prevents invalid records.</td></tr>
+    <tr><td>POST-03</td><td>Send more than 500 characters</td><td><code>400 Bad Request</code></td><td>Enforces the input limit on the server.</td></tr>
+    <tr><td>PUT-01</td><td>Update an existing note</td><td><code>200 OK</code> with updated record</td><td>Confirms records can be changed.</td></tr>
+    <tr><td>DELETE-01</td><td>Delete an existing note</td><td><code>200 OK</code>; record disappears</td><td>Confirms records can be removed.</td></tr>
+    <tr><td>DELETE-02</td><td>Delete an unknown ID</td><td><code>404 Not Found</code></td><td>Handles missing resources safely.</td></tr>
+    <tr><td>PERSIST-01</td><td>Restart server and reload list</td><td>Previously saved records remain</td><td>Demonstrates database persistence.</td></tr>
+  </tbody></table></div>
+  <h3>Evaluation: strengths and limitations</h3>
+  <ul><li><strong>Strength:</strong> the front end and back end communicate through a JSON REST-style API, keeping presentation separate from application logic.</li><li><strong>Strength:</strong> server-side validation and parameterised SQL reduce the risk of invalid input and SQL injection.</li><li><strong>Strength:</strong> SQLite provides persistent storage without requiring a separate database server.</li><li><strong>Limitation:</strong> the example has no user accounts or ownership rules, so it is suitable for local learning rather than a public multi-user service.</li><li><strong>Next step:</strong> add authentication, authorisation, automated API tests, rate limiting, HTTPS and deployment monitoring before production use.</li></ul>
+<h3>Live test runner (evidence)</h3>
+<div class="demo"><h3>Run the test cases against the real API</h3>
+<p class="demo-note">This sends real <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code> requests to <code>/api/notes</code> and checks each status code. It needs the Express server (<code>npm start</code> in <code>backend-demo</code>, then open <code>http://localhost:3000/fullstack.html</code>). It creates its own test note and deletes it again, so your saved notes are not changed.</p>
+<button id="runTests" type="button" class="btn btn-accent btn-sm">Run API tests</button>
+<div class="table-responsive mt-3"><table class="table" id="testResults"><thead><tr><th scope="col">Test</th><th scope="col">Result</th><th scope="col">Expected</th><th scope="col">Actual</th></tr></thead>
+<tbody><tr><td colspan="4" class="muted">Press the button to run the tests.</td></tr></tbody></table></div>
+<p id="testSummary" class="mb-0" role="status" aria-live="polite"></p></div>
+<details class="how" open><summary>How this test runner works</summary><p>Each test is a small <code>async</code> function that calls <code>fetch()</code>, then compares the real HTTP status code (and, where it matters, the body) with the expected value. Results are written into the table with a pass or fail label and a time stamp, so the table can be used as screenshot evidence. <code>PERSIST-01</code> cannot be automated in one page load, so it is a manual check: restart the server, reload this page and confirm that your saved notes are still listed.</p></details>
+</section>
+<section class="block">
+  <h2>Taking the example to production</h2>
+  <p>The notes API is a single-user learning example. Before real people could use it, each layer would need more work. This is what I would add, and why.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Need</th><th scope="col">What I would add</th><th scope="col">Why it matters</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Accounts</th><td>Sign-up and login, with passwords hashed using bcrypt and a session cookie (<code>HttpOnly</code>, <code>Secure</code>)</td><td>The server must know who is making each request, and stored passwords must be unreadable if the database leaks.</td></tr>
+      <tr><th scope="row">Authorisation</th><td>A <code>user_id</code> column on <code>notes</code>, and <code>WHERE user_id = ?</code> on every query</td><td>Logging in is not enough: users must only read, change or delete their own notes.</td></tr>
+      <tr><th scope="row">HTTPS</th><td>Serve everything over TLS from the hosting platform</td><td>Passwords and cookies are otherwise sent as plain text.</td></tr>
+      <tr><th scope="row">Abuse limits</th><td>Rate limiting (for example <code>express-rate-limit</code>) and the existing 10 KB body limit</td><td>Stops one client from flooding the API or the database.</td></tr>
+      <tr><th scope="row">Deployment</th><td>Front end on GitHub Pages, API on a Node host such as Render, CORS allowing only the portfolio's address, secrets in environment variables</td><td>GitHub Pages can only serve static files, so the API needs its own server.</td></tr>
+      <tr><th scope="row">Database</th><td>PostgreSQL instead of a local SQLite file, with backups</td><td>Many hosts wipe local files on restart, and a database server handles several users at once.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="block" id="evidence-fullstack">
+  <h2>Evidence and how I verified it</h2>
+  <p>These are the steps I follow to check this page. The screenshots in the <code>evidence</code> folder are shown here automatically.</p>
+  <ol class="steps"><li>In a terminal, open <code>backend-demo</code>, run <code>npm install</code> and then <code>npm start</code>.</li><li>Open <code>http://localhost:3000/fullstack.html</code>.</li><li>Press "Run API tests" in the Testing section and note the PASS/FAIL table.</li><li>Stop and restart the server, reload the page and confirm the saved notes are still listed.</li></ol>
+  <div class="evidence-grid"><figure class="evidence-fig" hidden data-src="evidence/fullstack-api-tests.png" data-alt="Test runner table showing the API test cases and their results"><figcaption>API test runner results.</figcaption></figure><figure class="evidence-fig" hidden data-src="evidence/fullstack-persistence.png" data-alt="Saved notes still listed after the server was restarted"><figcaption>Notes still saved after a restart (PERSIST-01).</figcaption></figure></div>
+</section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>Building this example helped me understand that full stack development is not simply putting HTML, CSS and JavaScript on one page. The browser sends HTTP requests, the Express server applies validation and application rules, and SQLite stores the records. I kept a browser-only simulation so the topic can still be explored without installing Node.js, but I also added a real API mode so the same interface can communicate with the server. Comparing the two helped me understand the difference between localStorage and database persistence. I used parameterised SQL rather than joining user input into a query, and I return different status codes for successful, invalid and missing-record requests. The main limitation is that this is a single-user learning example without authentication or deployment hardening. My next improvements would be automated tests, user accounts and access control, then deployment over HTTPS. To check the API properly I wrote a test runner into the page that sends real requests and compares the status codes with the evaluation table, including the invalid and missing-record cases. That showed me that testing the unhappy paths matters as much as testing the happy path.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>What does the word "stack" mean?</summary><p>The layers (front end, back end, database) are stacked, and each one talks to the layer next to it.</p></details><details class="qa"><summary>Why must the server validate input even if the browser already did?</summary><p>Browser checks can be bypassed by sending a request directly, so the server cannot trust the data.</p></details><details class="qa"><summary>What does the status code 201 mean?</summary><p>Created: the request worked and a new item was stored.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="index.html"><small>Previous</small><span>Home</span></a><a class="pager-link text-end" href="html.html"><small>Next</small><span>HTML</span></a></nav>
+</main>
+<footer class="pb-foot"><div class="pb-foot-grid">
+<div class="pb-brand"><div class="pb-brand-top"><span class="pb-logo">PB</span><span class="pb-name">Priya Baral</span></div>
+<p>BSc Computer Systems Engineering</p>
+<p>Aspiring Full Stack Developer</p></div>
+<nav class="pb-col" aria-label="Explore"><h2>Explore</h2>
+<ul class="pb-list">
+<li><a href="index.html">Home</a></li>
+<li><a href="fullstack.html">Full Stack</a></li>
+<li><a href="html.html">HTML</a></li>
+<li><a href="css.html">CSS</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="bootstrap.html">Bootstrap</a></li>
+</ul></nav>
+<div class="pb-col"><h2>Connect</h2>
+<ul class="pb-links">
+<li><a class="brand-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=priyabaral463@gmail.com&amp;su=Hello%20Priya" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+<li><a class="brand-whatsapp" href="https://wa.me/9779825482965" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a></li>
+<li><a class="brand-github" href="https://github.com/priyabaral463" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+<li><a class="brand-linkedin" href="https://www.linkedin.com/in/priya-baral-b56610349" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+</ul>
+</div>
+</div>
+<p class="pb-copy">©2026 Priya Baral. All rights reserved.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

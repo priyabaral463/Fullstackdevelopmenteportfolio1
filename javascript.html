@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- Author: Priya Baral | Full Stack Development ePortfolio -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Priya Baral">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript | Priya Baral, Full Stack Development ePortfolio</title>
+  <meta name="description" content="Full Stack Development ePortfolio by Priya Baral: JavaScript">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%235c438f%27/%3E%3Ctext%20x=%2716%27%20y=%2722%27%20font-size=%2716%27%20font-family=%27Arial%27%20font-weight=%27700%27%20text-anchor=%27middle%27%20fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-javascript">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-md container" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<section class="page-head" aria-label="Page introduction"><div class="container head-split head-javascript"><div class="head-text"><h1>JavaScript</h1><p class="lead">Behaviour: reacting to events, updating the DOM, validating input and fetching data.</p></div><img src="img-javascript.webp" alt="Illustration of a laptop with code on the screen" width="295" height="278"></div></section>
+<main id="main" class="container page-body">
+
+<section class="block">
+  <h2>Definition</h2>
+  <div class="topic-intro topic-intro-javascript">
+    <p>JavaScript is a programming language that makes web pages interactive by responding to events, updating content and fetching data.</p>
+    <p>JavaScript runs in the browser and can read and change the page through the <strong>DOM</strong> (Document Object Model), which represents the HTML as objects. It listens for <strong>events</strong> such as clicks, key presses and form submissions, then runs code in response, for example to show a message, validate a form or update a list.</p>
+    <p>JavaScript can also talk to servers. Using <code>fetch</code> and <strong>asynchronous</strong> code, a page can request data, usually as <strong>JSON</strong>, and display it without reloading. With Node.js the same language can run on the back end too, which is one reason it is so common in full stack development.</p>
+    <ul class="def-points"><li><strong>DOM:</strong> the page as objects that code can change.</li><li><strong>Events:</strong> user actions that trigger code.</li><li><strong>Fetch and JSON:</strong> getting and sending data.</li></ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>What it is</h2>
+  <p>JavaScript is the programming language of the browser. It reads and changes the DOM, reacts to <strong>events</strong> such as clicks and typing, and can request data from servers.</p><pre class="code " tabindex="0"><code>const name = "Priya";                 // a value that will not be reassigned
+let score = 0;                        // a value that can change
+const double = n =&gt; n * 2;            // an arrow function
+[1, 2, 3].map(double);                // [2, 4, 6]
+for (const n of [1, 2, 3]) { score += n; }   // score is now 6
+
+if (score &gt; 5) { console.log("High"); } else { console.log("Low"); }</code></pre>
+</section>
+
+<section class="block">
+  <h2>The DOM and events</h2>
+  <p>Almost every interactive feature follows the same three steps: <strong>find</strong> an element, <strong>listen</strong> for an event, then <strong>change</strong> the page.</p><pre class="code " tabindex="0"><code>const button = document.querySelector("#save");     // 1. find
+
+button.addEventListener("click", () =&gt; {            // 2. listen
+  document.querySelector("#msg").textContent = "Saved!";   // 3. change
+});</code></pre>
+  <p>Use <code>textContent</code> to show text. It treats the value as plain text, which is safer than <code>innerHTML</code> when the text comes from a user.</p>
+</section>
+
+<section class="block">
+  <h2>Demos</h2>
+<div class="demo"><h3>Try it: events and DOM updates</h3>
+<div class="d-flex align-items-center gap-2 flex-wrap">
+  <button type="button" id="decBtn" class="btn btn-outline-dark btn-sm" aria-label="Decrease">&minus;</button>
+  <span id="count" class="count" tabindex="0" aria-live="polite">0</span>
+  <button type="button" id="incBtn" class="btn btn-outline-dark btn-sm" aria-label="Increase">+</button>
+  <button type="button" id="resetBtn" class="btn btn-link btn-sm">reset</button>
+  <span id="countMsg" class="small text-secondary ms-2"></span>
+</div>
+<p class="small mb-0 mt-2">Tip: click the number, then use the up and down arrow keys. That is a <code>keydown</code> event.</p></div>
+<details class="how" open><summary>How this demo works</summary><p>A variable <code>n</code> stores the count. Each button has a click listener that changes <code>n</code> and then calls a <code>render()</code> function, which writes the new value into the page with <code>textContent</code> and shows whether it is positive, negative or zero using a conditional. The number also listens for <code>keydown</code>, so the arrow keys do the same job. This is the find, listen, change pattern from above.</p></details><div class="demo"><h3>Try it: array methods</h3><p class="demo-note"><code>map</code>, <code>filter</code> and <code>reduce</code> work on whole arrays without a loop.</p>
+<label for="numIn" class="form-label small mb-1">Numbers, separated by commas</label>
+<input type="text" id="numIn" class="form-control mb-2" value="3, 8, 15, 4, 22, 9">
+<div class="row g-2 small" id="arrOut" aria-live="polite"></div></div>
+<details class="how" open><summary>How this demo works</summary><p>Every time you type, the text is split at the commas, trimmed, turned into numbers and cleaned of anything invalid. Then four array methods run on that list: <code>map</code> doubles every number, <code>filter</code> keeps the even ones, <code>reduce</code> adds them all into one total, and <code>sort</code> orders them (using a compare function so 10 comes after 9). <code>map</code> and <code>filter</code> return a new array, <code>reduce</code> returns a single value (here, the total), and none of them changes the original. <code>sort</code> does change the array it is called on, so the code makes a copy with <code>slice()</code> first.</p></details><div class="demo"><h3>Try it: form validation</h3><p class="demo-note">Nothing is sent anywhere. This only shows how checks work.</p>
+<form id="signup" class="row g-2" novalidate>
+  <div class="col-md-6"><label class="form-label small mb-1" for="suUser">Username (3 to 12 letters or digits)</label>
+    <input type="text" id="suUser" class="form-control" autocomplete="off"><div class="invalid-feedback">Use 3 to 12 letters or digits only.</div></div>
+  <div class="col-md-6"><label class="form-label small mb-1" for="suPass">Password (8+ characters, one number)</label>
+    <input id="suPass" type="password" class="form-control" autocomplete="new-password"><div class="invalid-feedback">At least 8 characters and one digit.</div></div>
+  <div class="col-12"><button type="submit" class="btn btn-accent">Create account</button> <span id="suMsg" class="small ms-2" aria-live="polite"></span></div>
+</form></div>
+<details class="how" open><summary>How this demo works</summary><p>When the form is submitted, <code>preventDefault()</code> stops the page reloading. The username is tested against a regular expression, <code>/^[A-Za-z0-9]{3,12}$/</code>, which means 3 to 12 letters or digits and nothing else. The password must be at least 8 characters and match <code>/\d/</code>, which looks for a digit. Bootstrap's <code>is-valid</code> and <code>is-invalid</code> classes turn each field green or red and reveal the error message. Remember that real validation must be repeated on the server.</p></details>
+</section>
+
+<section class="block">
+  <h2>Putting it together: a small app</h2>
+  <p>This to-do list uses everything above: events, the DOM, objects and arrays, JSON and <code>localStorage</code>.</p>
+  <div class="demo"><h3>Try it: a to-do list that remembers</h3>
+  <form id="todoForm" class="d-flex gap-2 mb-3" novalidate>
+    <label for="todoInput" class="visually-hidden">New task</label>
+    <input type="text" id="todoInput" class="form-control" maxlength="50" placeholder="Add a task, e.g. Finish CSS page" autocomplete="off">
+    <button type="submit" class="btn btn-accent">Add</button>
+  </form>
+  <ul id="todoList" class="list-group mb-2"></ul>
+  <div class="d-flex justify-content-between align-items-center"><span id="todoCount" class="small text-secondary" aria-live="polite"></span><button id="todoClear" type="button" class="btn btn-sm btn-outline-secondary">Remove completed</button></div></div>
+  <details class="how" open><summary>How this demo works</summary><p>The tasks live in an array of objects such as <code>{ text: "Finish CSS page", done: false }</code>. A <code>render()</code> function clears the list and rebuilds it from that array with <code>createElement</code>, so the screen always matches the data. Submitting the form adds an object, ticking a checkbox flips <code>done</code>, and "Remove completed" uses <code>filter</code>. After every change the array is turned into text with <code>JSON.stringify</code> and saved in <code>localStorage</code>. Reload the page and <code>JSON.parse</code> brings your tasks back.</p></details>
+</section>
+
+<section class="block">
+  <h2>Asynchronous code and fetch</h2>
+  <p>Requests to a server take time. JavaScript does not freeze while it waits. It carries on with other work and continues when the answer arrives. <code>async</code> and <code>await</code> make this code read from top to bottom.</p><pre class="code " tabindex="0"><code>async function loadUsers() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users?_limit=3");
+    if (!response.ok) throw new Error("Server said " + response.status);
+    const users = await response.json();      // JSON text becomes JavaScript objects
+    console.log(users);
+  } catch (error) {
+    console.log("Something went wrong:", error.message);
+  }
+}</code></pre><div class="demo"><h3>Try it: fetch three users</h3><p class="demo-note">This calls a public test API, so it needs an internet connection.</p>
+<button type="button" id="fetchBtn" class="btn btn-accent btn-sm">Fetch 3 users</button>
+<div id="fetchOut" class="mt-3 small" aria-live="polite"></div></div>
+<details class="how" open><summary>How this demo works</summary><p>Clicking the button runs an <code>async</code> function. It shows "Loading...", then <code>await fetch(...)</code> sends a GET request to a public test API. If the status is not OK it throws an error, otherwise <code>response.json()</code> turns the reply into JavaScript objects. A loop then builds a list item for each user with <code>createElement</code> and <code>textContent</code>. The <code>try / catch</code> block handles network failures. If you are offline, the page falls back to built-in sample data and says so.</p></details>
+</section>
+
+<section class="block">
+  <h2>Objects and JSON</h2>
+  <p>In JavaScript, data is usually an <strong>object</strong>. When it travels between browser and server it becomes <strong>JSON</strong> text.</p><pre class="code " tabindex="0"><code>const student = { name: "Priya", course: "CET138", year: 2 };
+
+const text = JSON.stringify(student);   // '{"name":"Priya","course":"CET138","year":2}'
+const copy = JSON.parse(text);          // back to an object
+console.log(copy.name);                 // "Priya" </code></pre>
+</section>
+
+<section class="block">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>Running a script before the page has loaded, so <code>querySelector</code> returns <code>null</code>. Put the script at the end of the body.</li>
+    <li>Using <code>==</code> instead of <code>===</code>. The triple version does not convert types quietly.</li>
+    <li>Forgetting <code>await</code>, which gives you a promise instead of the data.</li>
+    <li>Not handling errors from <code>fetch</code>, so the page silently does nothing when the network fails.</li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2>Data types with examples</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Used for</th></tr></thead>
+    <tbody>
+      <tr><td>String</td><td><code>"Priya"</code></td><td>Text</td></tr>
+      <tr><td>Number</td><td><code>42</code>, <code>3.14</code></td><td>Counting and maths</td></tr>
+      <tr><td>Boolean</td><td><code>true</code>, <code>false</code></td><td>Yes or no decisions</td></tr>
+      <tr><td>Array</td><td><code>[3, 8, 15]</code></td><td>An ordered list of values</td></tr>
+      <tr><td>Object</td><td><code>{ name: "Priya", year: 2 }</code></td><td>Related values with names</td></tr>
+      <tr><td>null / undefined</td><td><code>null</code></td><td>"Nothing here" or "not set yet"</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="block">
+  <h2>More examples</h2>
+  <h3>Functions</h3><pre class="code" tabindex="0"><code>function greet(name) {
+  return "Hello, " + name + "!";
+}
+greet("Priya");                          // "Hello, Priya!"
+
+const area = (w, h) =&gt; w * h;            // the same idea as an arrow function
+area(4, 5);                              // 20</code></pre>
+  <h3>Making decisions</h3><pre class="code" tabindex="0"><code>const mark = 68;
+if (mark &gt;= 70) {
+  console.log("Distinction");
+} else if (mark &gt;= 40) {
+  console.log("Pass");
+} else {
+  console.log("Resit");
+}                                        // prints "Pass" </code></pre>
+  <h3>Looping over a list</h3><pre class="code" tabindex="0"><code>const topics = ["HTML", "CSS", "Bootstrap", "JavaScript"];
+for (const topic of topics) {
+  console.log("I have studied " + topic);
+}
+topics.forEach((t, i) =&gt; console.log(i + 1 + ". " + t));</code></pre>
+  <h3>Creating an element</h3><pre class="code" tabindex="0"><code>const li = document.createElement("li");
+li.textContent = "New item";
+document.querySelector("#list").appendChild(li);</code></pre>
+  <h3>Remembering data with localStorage</h3><pre class="code" tabindex="0"><code>localStorage.setItem("theme", "dark");               // save
+const theme = localStorage.getItem("theme");         // read: "dark"
+localStorage.removeItem("theme");                    // delete</code></pre>
+  <p>The browser keeps this data on the user's device, even after the tab closes. Only strings can be stored, so use <code>JSON.stringify</code> for objects.</p>
+</section>
+
+<section class="block">
+  <h2>Operators at a glance</h2>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>+ - * /</code></td><td>Maths</td><td><code>10 / 4</code> gives <code>2.5</code></td></tr>
+      <tr><td><code>%</code></td><td>Remainder</td><td><code>10 % 3</code> gives <code>1</code></td></tr>
+      <tr><td><code>===</code></td><td>Equal, same type</td><td><code>5 === "5"</code> is <code>false</code></td></tr>
+      <tr><td><code>&amp;&amp;</code> <code>||</code> <code>!</code></td><td>And, or, not</td><td><code>age &gt; 17 &amp;&amp; hasId</code></td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section class="block">
+  <h2>Functions and scope</h2>
+  <p>A <strong>function</strong> is a named block of code that can be reused. It takes <em>parameters</em>, does some work and <em>returns</em> a value. Variables declared inside a function with <code>let</code> or <code>const</code> only exist inside it. This is called <strong>scope</strong>.</p>
+  <pre class="code" tabindex="0"><code>function average(numbers) {          // numbers is a parameter
+  let total = 0;                      // local variable: only exists in here
+  for (const n of numbers) {          // loop over every item
+    total += n;
+  }
+  return numbers.length ? total / numbers.length : 0;
+}
+
+const isPass = (mark) =&gt; mark &gt;= 40;    // arrow function
+
+console.log(average([50, 70, 90]));   // 70
+console.log(isPass(35));              // false</code></pre>
+  <div class="demo"><h3>Try it: a marks calculator</h3>
+  <label for="marksIn" class="form-label small mb-1">Marks, separated by commas</label>
+  <input type="text" id="marksIn" class="form-control mb-2" value="55, 72, 38, 91">
+  <div id="marksOut" class="small" aria-live="polite"></div></div>
+  <details class="how" open><summary>How this demo works</summary><p>The input is split into numbers, then three small functions do the work: <code>average()</code> uses a <code>for...of</code> loop, <code>grade()</code> uses <code>if / else if</code> to choose a band, and <code>passCount()</code> uses <code>filter</code> with an arrow function. Because each function does one job, each one can be tested on its own, which is what the next section does.</p></details>
+</section>
+<section class="block">
+  <h2>Debugging and testing</h2>
+  <p>Code rarely works first time. I use the browser console (F12) to read error messages, <code>console.log()</code> to check values, and the Sources tab to set breakpoints. Reading the error type usually points to the cause.</p>
+  <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Error</th><th scope="col">Typical cause</th><th scope="col">Fix</th></tr></thead><tbody>
+    <tr><td><code>SyntaxError</code></td><td>A missing bracket, quote or comma</td><td>Check the line number in the console.</td></tr>
+    <tr><td><code>ReferenceError</code></td><td>Using a variable that was never declared, or is out of scope</td><td>Declare it, or check its spelling and scope.</td></tr>
+    <tr><td><code>TypeError: ... of null</code></td><td><code>querySelector</code> found nothing, usually because the script ran too early or the id is wrong</td><td>Put the script at the end of the body and check the selector.</td></tr>
+  </tbody></table></div>
+  <div class="demo"><h3>Try it: run unit tests</h3>
+  <p class="demo-note">Each test calls a function with known input and compares the result with the expected value.</p>
+  <button id="jsTestBtn" type="button" class="btn btn-accent btn-sm">Run tests</button>
+  <div class="table-responsive mt-3"><table class="table" id="jsTestTable"><thead><tr><th scope="col">Test</th><th scope="col">Expected</th><th scope="col">Actual</th><th scope="col">Result</th></tr></thead><tbody><tr><td colspan="4" class="muted">Press the button to run the tests.</td></tr></tbody></table></div>
+  <p id="jsTestSummary" class="mb-0" role="status" aria-live="polite"></p></div>
+  <details class="how" open><summary>How this demo works</summary><p>A small <code>check(name, expected, actual)</code> helper compares the two values and adds a row to the table. The functions under test are the same ones used by the marks calculator and the sign-up form: <code>average</code>, <code>grade</code> and <code>isValidUsername</code>. The tests include normal values, an empty list and invalid usernames, because edge cases are where bugs hide.</p></details>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Variable</h3><p>A named box that holds a value. Example: <code>let score = 0;</code> creates a box called score holding 0.</p></div></div><div class="col-md-6"><div class="note"><h3>Function</h3><p>A reusable block of code with a name. Example: <code>greet("Priya")</code> runs the code inside <code>greet</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Callback</h3><p>A function passed to another function to be run later. Example: the function inside <code>addEventListener("click", ...)</code>.</p></div></div><div class="col-md-6"><div class="note"><h3>Promise</h3><p>An object that stands for a value that will arrive later. <code>fetch()</code> returns one, and <code>await</code> waits for it.</p></div></div><div class="col-md-6"><div class="note"><h3>Scope</h3><p>Where a variable can be used. A variable made with <code>let</code> inside <code>{ }</code> exists only inside those braces.</p></div></div><div class="col-md-6"><div class="note"><h3>Event listener</h3><p>Code that waits for something to happen. Example: run a function when a button is clicked.</p></div></div></div></section>
+<section class="block" id="evidence-javascript">
+  <h2>Evidence and how I verified it</h2>
+  <p>These are the steps I follow to check this page. The screenshots in the <code>evidence</code> folder are shown here automatically.</p>
+  <ol class="steps"><li>Press "Run tests" in the unit tests demo and note how many pass.</li><li>Open the browser console (F12), reload the page and check that no red errors appear.</li><li>Try the form and to-do demos with empty, valid and over-long input.</li></ol>
+  <div class="evidence-grid"><figure class="evidence-fig" hidden data-src="evidence/javascript-unit-tests.png" data-alt="Unit test table with every test passing"><figcaption>Unit tests passing.</figcaption></figure><figure class="evidence-fig" hidden data-src="evidence/javascript-console.png" data-alt="Browser console showing no errors"><figcaption>Browser console with no errors.</figcaption></figure></div>
+</section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>My demos mostly follow one pattern: find an element, listen for an event, change the page. In my to-do list I keep the tasks in an array and redraw the list from it, so the screen always matches the data. The fetch demo needs the internet, so I added sample data as a fallback. Writing the unit tests showed me that small functions with one job are much easier to check than code mixed into event handlers. A bug I fixed was in the "On this page" menu: the highlight jumped to the wrong item after a click, because short sections near the bottom of the page never reach the top of the screen. I fixed it by keeping the clicked item highlighted for a moment while the page scrolls. Next, I would move the tests into a framework such as Jest and run them automatically.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>What are the three steps of most interactive features?</summary><p>Find an element, listen for an event, then change the page.</p></details><details class="qa"><summary>What does <code>await</code> do?</summary><p>It pauses that function until a promise finishes, without freezing the rest of the page.</p></details><details class="qa"><summary>What is the difference between <code>JSON.stringify</code> and <code>JSON.parse</code>?</summary><p><code>stringify</code> turns an object into JSON text. <code>parse</code> turns JSON text back into an object.</p></details><details class="qa"><summary>Why use <code>try / catch</code> around <code>fetch</code>?</summary><p>So network or server errors can be shown to the user instead of silently breaking the page.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="bootstrap.html"><small>Previous</small><span>Bootstrap</span></a><a class="pager-link text-end" href="index.html#contact"><small>Next</small><span>Contact</span></a></nav>
+</main>
+<footer class="pb-foot"><div class="pb-foot-grid">
+<div class="pb-brand"><div class="pb-brand-top"><span class="pb-logo">PB</span><span class="pb-name">Priya Baral</span></div>
+<p>BSc Computer Systems Engineering</p>
+<p>Aspiring Full Stack Developer</p></div>
+<nav class="pb-col" aria-label="Explore"><h2>Explore</h2>
+<ul class="pb-list">
+<li><a href="index.html">Home</a></li>
+<li><a href="fullstack.html">Full Stack</a></li>
+<li><a href="html.html">HTML</a></li>
+<li><a href="css.html">CSS</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="bootstrap.html">Bootstrap</a></li>
+</ul></nav>
+<div class="pb-col"><h2>Connect</h2>
+<ul class="pb-links">
+<li><a class="brand-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=priyabaral463@gmail.com&amp;su=Hello%20Priya" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+<li><a class="brand-whatsapp" href="https://wa.me/9779825482965" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a></li>
+<li><a class="brand-github" href="https://github.com/priyabaral463" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+<li><a class="brand-linkedin" href="https://www.linkedin.com/in/priya-baral-b56610349" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+</ul>
+</div>
+</div>
+<p class="pb-copy">©2026 Priya Baral. All rights reserved.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

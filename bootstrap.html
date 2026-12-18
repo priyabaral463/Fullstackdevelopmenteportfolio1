@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<!-- Author: Priya Baral | Full Stack Development ePortfolio -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Priya Baral">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap | Priya Baral, Full Stack Development ePortfolio</title>
+  <meta name="description" content="Full Stack Development ePortfolio by Priya Baral: Bootstrap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%3E%3Crect%20width=%2732%27%20height=%2732%27%20rx=%276%27%20fill=%27%235c438f%27/%3E%3Ctext%20x=%2716%27%20y=%2722%27%20font-size=%2716%27%20font-family=%27Arial%27%20font-weight=%27700%27%20text-anchor=%27middle%27%20fill=%27white%27%3EPB%3C/text%3E%3C/svg%3E">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body class="t-bootstrap">
+<a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <nav class="navbar navbar-expand-md container" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html">Priya Baral</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link active" aria-current="page" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li></ul>
+    </div>
+  </nav>
+</header>
+<section class="page-head" aria-label="Page introduction"><div class="container head-split head-bootstrap"><div class="head-text"><h1>Bootstrap</h1><p class="lead">A framework of ready-made classes and components for fast, responsive layouts.</p></div><img src="img-bootstrap.webp" alt="MacBook with a code editor open" width="675" height="1200"></div></section>
+<main id="main" class="container page-body">
+
+<section class="block">
+  <h2>Definition</h2>
+  <div class="topic-intro topic-intro-bootstrap">
+    <p>Bootstrap is a free CSS and JavaScript framework with ready-made classes and components for building responsive, mobile-first websites.</p>
+    <p>Instead of writing every style from scratch, Bootstrap lets a developer add classes to HTML elements. For example, <code>btn btn-primary</code> creates a styled button and <code>col-md-6</code> sets a column width. Its JavaScript powers components such as the navbar toggle, modals and collapsible panels.</p>
+    <p>Bootstrap is <strong>mobile-first</strong>: styles are written for small screens and then adjusted at larger <strong>breakpoints</strong> using a 12-column grid. This saves time and keeps pages consistent, although developers still need to understand plain CSS so they can customise Bootstrap and fix problems when they appear.</p>
+    <ul class="def-points"><li><strong>Grid:</strong> 12 columns that respond to screen size.</li><li><strong>Utilities:</strong> small classes for spacing, colour and alignment.</li><li><strong>Components:</strong> ready-made buttons, cards, navbars and more.</li></ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>What it is</h2>
+  <p><strong>Bootstrap</strong> is a CSS and JavaScript framework made of ready-made classes and components. This whole site, including the navigation bar and the layout, is built with real Bootstrap 5.3. It saves time and gives consistent, <strong>mobile-first responsive</strong> results.</p>
+  <h3>How to add it</h3><pre class="code " tabindex="0"><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+...
+&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;</code></pre>
+  <p>The CSS file goes in the <code>&lt;head&gt;</code>. The JavaScript bundle goes at the end of the <code>&lt;body&gt;</code>. It is needed for modals, accordions and the mobile menu.</p>
+</section>
+
+<section class="block">
+  <h2>Breakpoints</h2>
+  <p>A class such as <code>col-md-6</code> applies from that screen width upward.</p>
+  <div class="table-responsive"><table class="table table-bordered text-center">
+    <thead><tr><th scope="col">Prefix</th><th scope="col">xs</th><th scope="col">sm</th><th scope="col">md</th><th scope="col">lg</th><th scope="col">xl</th><th scope="col">xxl</th></tr></thead>
+    <tbody><tr><th scope="row">Min width</th><td>under 576</td><td>576</td><td>768</td><td>992</td><td>1200</td><td>1400</td></tr></tbody>
+  </table></div>
+
+  <h3 class="mt-4">One layout on three screens</h3>
+  <p>If three cards use <code>col-12 col-md-6 col-lg-4</code>, they stack on a phone, sit two per row on a tablet and three across on a desktop. The diagrams below show each of these layouts.</p>
+  <div class="row g-3">
+    <div class="col-md-4"><div class="dev"><div class="dev-bar">Phone · under 768px</div><div class="dev-body dev-1" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div></div></div>
+    <div class="col-md-4"><div class="dev"><div class="dev-bar">Tablet · 768px and up</div><div class="dev-body dev-2" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div></div></div>
+    <div class="col-md-4"><div class="dev"><div class="dev-bar">Desktop · 992px and up</div><div class="dev-body dev-3" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>The 12-column grid</h2>
+  <p>Every <code>row</code> is split into 12 equal columns. Columns in one row add up to 12. If they add up to more, the extra ones wrap to the next line.</p>
+<div class="g12" role="img" aria-label="A Bootstrap row has 12 columns. Examples: 4+4+4, 8+4 and 3+6+3.">
+  <div class="g12-row g12-ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+  <div class="g12-row" aria-hidden="true"><b style="--s:4">col-4</b><b style="--s:4">col-4</b><b style="--s:4">col-4</b></div>
+  <div class="g12-row" aria-hidden="true"><b style="--s:8">col-8</b><b style="--s:4">col-4</b></div>
+  <div class="g12-row" aria-hidden="true"><b style="--s:3">col-3</b><b style="--s:6">col-6</b><b style="--s:3">col-3</b></div>
+</div>
+<div class="demo"><h3>Try it: pick a layout</h3><p class="demo-note">This uses real <code>row</code> and <code>col-md-*</code> classes. Make your window narrower than 768px and the columns stack.</p>
+<div class="btn-group flex-wrap mb-3" role="group" aria-label="Layouts" id="gridBtns">
+  <button type="button" class="btn btn-outline-dark btn-sm active" data-l="4,4,4">4 + 4 + 4</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="8,4">8 + 4</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="3,6,3">3 + 6 + 3</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="6,6">6 + 6</button>
+  <button type="button" class="btn btn-outline-dark btn-sm" data-l="3,3,3,3">3 &times; 4</button>
+</div>
+<div id="gridOut" class="row g-2 grid-live"></div>
+<pre class="code mt-3 mb-0" tabindex="0"><code id="gridCode"></code></pre></div>
+<details class="how" open><summary>How this demo works</summary><p>Each button holds a list of column sizes, for example <code>4,4,4</code>. When you click it, JavaScript builds one <code>&lt;div class="col-md-N"&gt;</code> for every number and places them inside a Bootstrap <code>row</code>. The sizes in a row add up to 12, so <code>8 + 4</code> gives one wide and one narrow column. The code box underneath shows the exact HTML you would write. Because the classes use <code>md</code>, the columns sit side by side from 768px upward and stack on top of each other on smaller screens. Resize the window to see it.</p></details>
+</section>
+
+<section class="block">
+  <h2>Which breakpoint am I on?</h2>
+  <p>This readout reports the width of your window and which Bootstrap breakpoint is active. Drag the window edge, or open the device toolbar in DevTools, and watch it change.</p>
+  <div class="demo"><h3>Try it: live breakpoint readout</h3>
+  <p id="bpName" class="bp-name" role="status" aria-live="polite"></p>
+  <div id="bpBar" class="bp-bar" aria-hidden="true"><span data-bp="xs">xs</span><span data-bp="sm">sm</span><span data-bp="md">md</span><span data-bp="lg">lg</span><span data-bp="xl">xl</span><span data-bp="xxl">xxl</span></div>
+  <p id="bpWidth" class="small mt-2 mb-0"></p></div>
+  <details class="how" open><summary>How this demo works</summary><p>The script reads <code>window.innerWidth</code> and compares it with Bootstrap's breakpoint widths (576, 768, 992, 1200 and 1400 pixels). It runs again on every <code>resize</code> event and highlights the matching block. These are the same widths that decide when classes such as <code>col-md-6</code> or <code>d-lg-none</code> start to apply.</p></details>
+</section>
+<section class="block">
+  <h2>Utility classes</h2>
+  <p>Small classes that do one job each. You combine them in the HTML instead of writing new CSS.</p>
+  <div class="table-responsive"><table class="table">
+    <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>m-3</code>, <code>mt-2</code>, <code>px-4</code></td><td>Margin and padding. The number is a size from 0 to 5.</td></tr>
+      <tr><td><code>d-flex</code>, <code>justify-content-between</code></td><td>Flexbox without writing CSS.</td></tr>
+      <tr><td><code>text-center</code>, <code>fw-bold</code></td><td>Text alignment and weight.</td></tr>
+      <tr><td><code>d-none d-md-block</code></td><td>Hide on small screens, show from medium upward.</td></tr>
+      <tr><td><code>rounded</code>, <code>border</code>, <code>shadow-sm</code></td><td>Corners, borders and shadows.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="mt-4">Utilities at a glance</h3>
+  <div class="row g-3">
+    <div class="col-sm-6 col-lg-3"><div class="util-card"><div class="util-demo"><div class="p-3 bg-light border rounded">p-3</div></div><code>p-3</code><p>Padding on all four sides.</p></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="util-card"><div class="util-demo"><span class="badge text-bg-success px-3 py-2">Success</span></div><code>text-bg-success</code><p>Background and text colour together.</p></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="util-card"><div class="util-demo"><div class="d-flex gap-2"><span class="badge text-bg-dark">1</span><span class="badge text-bg-dark">2</span><span class="badge text-bg-dark">3</span></div></div><code>d-flex gap-2</code><p>Flexbox row with a gap.</p></div></div>
+    <div class="col-sm-6 col-lg-3"><div class="util-card"><div class="util-demo"><p class="fw-bold text-center m-0 w-100">Bold and centred</p></div><code>fw-bold text-center</code><p>Font weight and alignment.</p></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Utility classes in action</h2>
+  <div class="demo"><h3>Try it: style a box with utilities only</h3><p class="demo-note">No custom CSS is written here. Every change is a Bootstrap class added to the box.</p>
+  <div class="row g-3">
+    <div class="col-md-5">
+      <div class="row g-2">
+        <div class="col-6"><label class="form-label small mb-0" for="utPad">Padding</label><select id="utPad" class="form-select form-select-sm"><option value="p-1">p-1</option><option value="p-3" selected>p-3</option><option value="p-5">p-5</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utRound">Corners</label><select id="utRound" class="form-select form-select-sm"><option value="">square</option><option value="rounded" selected>rounded</option><option value="rounded-pill">rounded-pill</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utShadow">Shadow</label><select id="utShadow" class="form-select form-select-sm"><option value="">none</option><option value="shadow-sm" selected>shadow-sm</option><option value="shadow-lg">shadow-lg</option></select></div>
+        <div class="col-6"><label class="form-label small mb-0" for="utBg">Colour</label><select id="utBg" class="form-select form-select-sm"><option value="text-bg-primary">primary</option><option value="text-bg-success">success</option><option value="text-bg-warning" selected>warning</option><option value="text-bg-dark">dark</option></select></div>
+        <div class="col-12"><label class="form-label small mb-0" for="utAlign">Text alignment</label><select id="utAlign" class="form-select form-select-sm"><option value="text-start">text-start</option><option value="text-center" selected>text-center</option><option value="text-end">text-end</option></select></div>
+      </div>
+    </div>
+    <div class="col-md-7"><div id="utBox">Utility classes</div></div>
+  </div>
+  <pre class="code mt-3 mb-0" tabindex="0"><code id="utCode"></code></pre></div>
+  <details class="how" open><summary>How this demo works</summary><p>Each drop-down holds a Bootstrap class name. When you change one, JavaScript joins all the chosen classes into a single string, sets it as the box's <code>class</code> attribute and prints the matching HTML. Padding (<code>p-*</code>), corners (<code>rounded</code>), shadows (<code>shadow-*</code>), colours (<code>text-bg-*</code>) and alignment (<code>text-*</code>) each do one job, and combining them gives a finished look without writing any CSS.</p></details>
+</section>
+
+<section class="block">
+  <h2>Components</h2>
+  <p>Buttons, alerts, cards, modals and accordions all come ready-made. These ones are live.</p>
+<div class="demo"><h3>Try it: real Bootstrap components</h3>
+<div class="row g-3">
+  <div class="col-lg-6">
+    <h4 class="mini">Buttons, badge and alert</h4>
+    <div class="d-flex flex-wrap gap-2 mb-2">
+      <button type="button" class="btn btn-primary btn-sm">Primary</button>
+      <button type="button" class="btn btn-outline-secondary btn-sm">Outline</button>
+      <button type="button" class="btn btn-success btn-sm">Success</button>
+      <span class="badge text-bg-warning align-self-center">Badge</span>
+    </div>
+    <div class="alert alert-info alert-dismissible fade show py-2" role="alert">Dismiss me. This uses Bootstrap's JavaScript.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+    <h4 class="mini mt-3">Modal</h4>
+    <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#demoModal">Open modal</button>
+  </div>
+  <div class="col-lg-6">
+    <h4 class="mini">Card</h4>
+    <div class="card mb-3"><div class="card-body">
+      <h5 class="card-title">Card title</h5>
+      <p class="card-text small">A card groups content with padding, border and rounded corners, all from classes.</p>
+      <a href="bootstrap.html" class="btn btn-sm btn-dark">Go somewhere</a>
+    </div></div>
+    <h4 class="mini">Accordion</h4>
+    <div class="accordion" id="acc">
+      <div class="accordion-item"><h5 class="accordion-header"><button class="accordion-button py-2" type="button" data-bs-toggle="collapse" data-bs-target="#a1">Why use a grid?</button></h5>
+        <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#acc"><div class="accordion-body small">It gives predictable, responsive layouts without writing media queries by hand.</div></div></div>
+      <div class="accordion-item"><h5 class="accordion-header"><button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#a2">What is mobile first?</button></h5>
+        <div id="a2" class="accordion-collapse collapse" data-bs-parent="#acc"><div class="accordion-body small">Base styles target small screens. Classes like <code>-md</code> and <code>-lg</code> add changes for wider ones.</div></div></div>
+    </div>
+  </div>
+</div></div>
+  <details class="how" open><summary>How these components work</summary><p>None of these need custom JavaScript. Bootstrap's script reads <code>data-bs-*</code> attributes in the HTML. <code>data-bs-dismiss="alert"</code> closes the alert. <code>data-bs-toggle="modal"</code> with <code>data-bs-target="#demoModal"</code> opens the modal with that id. The accordion uses <code>data-bs-toggle="collapse"</code> and <code>data-bs-parent</code> so only one panel is open at a time. The buttons, badge and card get their look entirely from classes such as <code>btn btn-primary</code>, <code>badge</code> and <code>card-body</code>.</p></details>
+</section>
+
+<section class="block">
+  <h2>Bootstrap compared with plain CSS</h2>
+  <div class="row g-3">
+    <div class="col-md-6"><p class="mini">Bootstrap</p><pre class="code " tabindex="0"><code>&lt;div class="d-flex justify-content-between
+     align-items-center p-3 border rounded"&gt;
+  ...
+&lt;/div&gt;</code></pre></div>
+    <div class="col-md-6"><p class="mini">Plain CSS</p><pre class="code " tabindex="0"><code>.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: .375rem;
+}</code></pre></div>
+  </div>
+  <div class="table-responsive mt-3"><table class="table">
+    <thead><tr><th scope="col">Strengths</th><th scope="col">Weaknesses</th></tr></thead>
+    <tbody><tr>
+      <td><ul class="mb-0"><li>Fast to build with</li><li>Consistent, tested components</li><li>Responsive by default</li><li>Good accessibility support</li></ul></td>
+      <td><ul class="mb-0"><li>Sites can look alike</li><li>Long class lists in the HTML</li><li>Unused CSS is still downloaded</li><li>Harder to fight when you want something very different</li></ul></td>
+    </tr></tbody>
+  </table></div>
+  <p>To customise Bootstrap, load your own <code>style.css</code> <em>after</em> it, so your rules win ties. That is how this site changes the button colour and the fonts.</p>
+</section>
+
+<section class="block">
+  <h2>More examples</h2>
+  <h3>A responsive navigation bar</h3><pre class="code" tabindex="0"><code>&lt;nav class="navbar navbar-expand-lg bg-dark navbar-dark"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand" href="#"&gt;My Site&lt;/a&gt;
+    &lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="menu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#"&gt;About&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+  <p>The navigation bar at the top of this site uses the same Bootstrap classes with <code>navbar-expand-md</code>, so its links sit in one row from 768px and become a menu button on smaller screens. This example uses <code>navbar-expand-lg</code>, so it becomes a menu button below 992px.</p>
+  <h3>A responsive grid of cards</h3><pre class="code" tabindex="0"><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;One&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;Two&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-12 col-md-6 col-lg-4"&gt;&lt;div class="card card-body"&gt;Three&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  <p>One column on phones, two on tablets, three on desktops. The <code>g-3</code> class adds the gap between them.</p>
+  <h3>A styled form</h3><pre class="code" tabindex="0"><code>&lt;form&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="form-control" id="email"&gt;
+  &lt;/div&gt;
+  &lt;button class="btn btn-primary"&gt;Subscribe&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+</section>
+
+<section class="block">
+  <h2>Button and colour classes</h2>
+  <p>Bootstrap uses a fixed set of colour names across its components.</p>
+  <div class="d-flex flex-wrap gap-2 mb-2">
+    <span class="btn btn-primary btn-sm">primary</span><span class="btn btn-secondary btn-sm">secondary</span><span class="btn btn-success btn-sm">success</span>
+    <span class="btn btn-danger btn-sm">danger</span><span class="btn btn-warning btn-sm">warning</span><span class="btn btn-info btn-sm">info</span><span class="btn btn-dark btn-sm">dark</span>
+  </div>
+  <pre class="code" tabindex="0"><code>&lt;button class="btn btn-success"&gt;Save&lt;/button&gt;
+&lt;button class="btn btn-outline-danger btn-sm"&gt;Delete&lt;/button&gt;
+&lt;div class="alert alert-warning"&gt;Check your input.&lt;/div&gt;</code></pre>
+</section>
+<section class="block">
+  <h2>Forms and validation</h2>
+  <p>Bootstrap styles form controls with <code>form-control</code>, <code>form-select</code>, <code>form-check</code> and <code>input-group</code>. Adding the browser's own validation rules (<code>required</code>, <code>type="email"</code>, <code>minlength</code>) and the class <code>was-validated</code> turns fields green or red with no custom CSS.</p>
+  <div class="demo"><h3>Try it: a Bootstrap contact form</h3>
+  <form id="bsForm" class="row g-3 needs-validation" novalidate>
+    <div class="col-md-6"><label for="bsName" class="form-label">Full name</label><input type="text" id="bsName" class="form-control" required minlength="2"><div class="invalid-feedback">Please enter your name (at least 2 characters).</div></div>
+    <div class="col-md-6"><label for="bsEmail" class="form-label">Email</label><div class="input-group has-validation"><span class="input-group-text">@</span><input id="bsEmail" type="email" class="form-control" required><div class="invalid-feedback">Enter a valid email address.</div></div></div>
+    <div class="col-md-6"><label for="bsTopic" class="form-label">Topic</label><select id="bsTopic" class="form-select" required><option value="">Choose...</option><option>HTML</option><option>CSS</option><option>Bootstrap</option><option>JavaScript</option></select><div class="invalid-feedback">Choose a topic.</div></div>
+    <div class="col-md-6"><label for="bsMsg" class="form-label">Message</label><textarea id="bsMsg" class="form-control" rows="2" required minlength="10"></textarea><div class="invalid-feedback">Write at least 10 characters.</div></div>
+    <div class="col-12"><div class="form-check"><input id="bsAgree" class="form-check-input" type="checkbox" required><label class="form-check-label" for="bsAgree">I understand this form is a demo and sends nothing.</label><div class="invalid-feedback">You must tick this box.</div></div></div>
+    <div class="col-12"><button class="btn btn-accent" type="submit">Submit</button> <button class="btn btn-outline-secondary" type="reset" id="bsReset">Reset</button></div>
+  </form>
+  <div id="bsFormMsg" class="alert alert-success mt-3 mb-0 d-none" role="status">All fields are valid. In a real site this is where the data would be sent to the server.</div></div>
+  <details class="how" open><summary>How this demo works</summary><p>The form has <code>novalidate</code> so the browser does not show its own pop-ups. On submit, JavaScript calls <code>form.checkValidity()</code>. If a field breaks a rule, the submit is stopped with <code>preventDefault()</code>. Then <code>was-validated</code> is added to the form, and Bootstrap's CSS shows green or red borders and reveals each <code>invalid-feedback</code> message. Browser checks only help the user: a real site must validate again on the server.</p></details>
+</section>
+<section class="block">
+  <h2>Responsive testing checklist</h2>
+  <p>Bootstrap makes a page responsive, but it still has to be tested. These are the checks I use at each breakpoint, using the browser's device toolbar (press F12, then the device icon).</p>
+  <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Width</th><th scope="col">Breakpoint</th><th scope="col">What should happen on this site</th></tr></thead><tbody>
+    <tr><td>375px</td><td>xs (phone)</td><td>The navbar collapses into the toggle button, columns stack and tables scroll sideways inside their box.</td></tr>
+    <tr><td>768px</td><td>md (tablet)</td><td>The navbar expands and <code>col-md-*</code> columns sit side by side.</td></tr>
+    <tr><td>992px</td><td>lg (laptop)</td><td>Three-column layouts appear and the "On this page" menu is shown.</td></tr>
+    <tr><td>1400px</td><td>xxl (large desktop)</td><td>Content stays inside the <code>container</code> width instead of stretching across the screen.</td></tr>
+  </tbody></table></div>
+  <p class="mt-3">Other things I check: no horizontal scrollbar on the whole page, text is readable without zooming, buttons are easy to tap, and every form field has a visible label.</p>
+</section>
+<section class="block"><h2>Key definitions</h2><div class="row g-3"><div class="col-md-6"><div class="note"><h3>Container</h3><p>Wraps page content and sets its width. <code>.container</code> has a fixed max width at each breakpoint; <code>.container-fluid</code> is always full width.</p></div></div><div class="col-md-6"><div class="note"><h3>Gutter</h3><p>The space between columns, set with classes like <code>g-3</code> (all sides) or <code>gx-2</code> (sideways only).</p></div></div><div class="col-md-6"><div class="note"><h3>Utility class</h3><p>A class that does one small job. Example: <code>text-center</code> only centres text.</p></div></div><div class="col-md-6"><div class="note"><h3>Component</h3><p>A ready-made interface part with its own classes. Examples: card, modal, accordion, navbar.</p></div></div></div></section>
+<section class="block" id="evidence-bootstrap">
+  <h2>Evidence and how I verified it</h2>
+  <p>These are the steps I follow to check this page. The screenshots in the <code>evidence</code> folder are shown here automatically.</p>
+  <ol class="steps"><li>Open DevTools (F12) and switch on the device toolbar.</li><li>Set the width to 375px and confirm the navbar collapses into the toggle button and the columns stack.</li><li>Set the width to 768px and confirm the columns sit side by side.</li><li>Use the breakpoint readout above to confirm which breakpoint is active at each width.</li></ol>
+  <div class="evidence-grid"><figure class="evidence-fig" hidden data-src="evidence/bootstrap-375.png" data-alt="The Bootstrap page at phone width with the collapsed navigation"><figcaption>Bootstrap page at 375px wide.</figcaption></figure><figure class="evidence-fig" hidden data-src="evidence/bootstrap-768.png" data-alt="The Bootstrap page at tablet width with columns side by side"><figcaption>Bootstrap page at 768px wide.</figcaption></figure></div>
+</section>
+<section class="block"><h2>My reflection</h2><div class="note"><p>This site uses Bootstrap, so the page is a working example. The grid demo creates real column classes like <code>col-md-*</code>, and the utility playground styles a box with classes only. Bootstrap is fast to use, but the class lists can get long, so I wrote a little CSS of my own on top of it. The form demo showed me how much work the framework does for validation styling, while the responsive checklist reminded me that a framework does not replace testing. One bug I fixed: my grid demo wrapped onto two lines because my own <code>gap</code> was added on top of Bootstrap's gutters, so the columns no longer added up to 12 widths. Removing my gap and letting Bootstrap's <code>g-2</code> control the spacing fixed it. It showed me that mixing my own layout rules with a framework's can cause clashes. Next, I would change the theme using Sass variables.</p></div></section>
+<section class="block"><h2>Quick check</h2><p>Try to answer each question before you open the answer.</p><details class="qa"><summary>How many columns does the Bootstrap grid have?</summary><p>Twelve. The columns in one row should add up to 12.</p></details><details class="qa"><summary>What does <code>col-md-6</code> mean?</summary><p>Take 6 of 12 columns (half the row) from the medium breakpoint (768px) upward. Below that, the column takes the full width.</p></details><details class="qa"><summary>Why is the Bootstrap JavaScript file needed?</summary><p>Components such as modals, accordions and the collapsing mobile menu depend on it.</p></details><details class="qa"><summary>Name one downside of using a framework.</summary><p>For example: sites can look alike, class lists get long, or unused CSS is still downloaded.</p></details></section>
+<nav class="pager" aria-label="Page navigation"><a class="pager-link" href="css.html"><small>Previous</small><span>CSS</span></a><a class="pager-link text-end" href="javascript.html"><small>Next</small><span>JavaScript</span></a></nav>
+</main>
+  <div class="modal fade" id="demoModal" tabindex="-1" role="dialog" aria-labelledby="demoModalLabel">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h3 class="modal-title fs-5" id="demoModalLabel">A Bootstrap modal</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">Opened with only data attributes: <code>data-bs-toggle="modal"</code> and <code>data-bs-target</code>. No custom JavaScript needed.</div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+    </div></div>
+  </div>
+<footer class="pb-foot"><div class="pb-foot-grid">
+<div class="pb-brand"><div class="pb-brand-top"><span class="pb-logo">PB</span><span class="pb-name">Priya Baral</span></div>
+<p>BSc Computer Systems Engineering</p>
+<p>Aspiring Full Stack Developer</p></div>
+<nav class="pb-col" aria-label="Explore"><h2>Explore</h2>
+<ul class="pb-list">
+<li><a href="index.html">Home</a></li>
+<li><a href="fullstack.html">Full Stack</a></li>
+<li><a href="html.html">HTML</a></li>
+<li><a href="css.html">CSS</a></li>
+<li><a href="javascript.html">JavaScript</a></li>
+<li><a href="bootstrap.html">Bootstrap</a></li>
+</ul></nav>
+<div class="pb-col"><h2>Connect</h2>
+<ul class="pb-links">
+<li><a class="brand-email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=priyabaral463@gmail.com&amp;su=Hello%20Priya" target="_blank" rel="noopener" aria-label="Email" title="Email"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
+<li><a class="brand-whatsapp" href="https://wa.me/9779825482965" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a></li>
+<li><a class="brand-github" href="https://github.com/priyabaral463" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
+<li><a class="brand-linkedin" href="https://www.linkedin.com/in/priya-baral-b56610349" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="foot-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+</ul>
+</div>
+</div>
+<p class="pb-copy">©2026 Priya Baral. All rights reserved.</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
